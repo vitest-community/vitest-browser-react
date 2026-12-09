@@ -67,11 +67,14 @@ import 'vitest-browser-react'
 
 ```tsx
 import { page } from 'vitest/browser'
+import { expect, test } from 'vitest'
 
 test('counter button increments the count', async () => {
   const screen = await page.render(<Component count={1} />)
 
-  await screen.cleanup()
+  await screen.getByRole('button', { name: 'Increment' }).click()
+
+  await expect.element(screen.getByText('Count is 2')).toBeVisible()
 })
 ```
 
